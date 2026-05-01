@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HomeAssist - Premium</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button onclick="window.history.back()" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="arrow-left" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/mian logo.png" alt="Home Assists logo" class="site-logo-img">
+                </div>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-slate-500"></i>
+                </div>
+                <a href="notifications.html" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white font-bold">5</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/mian logo.png" alt="Home Assists logo" class="sidebar-logo-img">
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+                <a href="index.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Home</span>
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Bookings</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    <span>My Services</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>History</span>
+                </a>
+                <a href="notifications.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl relative">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="font-medium">Notifications</span>
+                    <span class="absolute right-3 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">5</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-4 rounded-2xl relative overflow-hidden border-2 border-blue-600 shadow-sm">
+                <div class="absolute -top-4 -right-4 w-12 h-12 bg-blue-100 rounded-full opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="gem" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Premium Plan</h4>
+                    <p class="text-xs text-blue-700 mb-4 leading-relaxed">You're viewing elite features!</p>
+                    <a href="premium.html" class="w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition-colors block text-center">View Plans</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#FAFBFF]">
+            <!-- Desktop Header -->
+            <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b sticky top-0 z-40">
+                <div class="flex items-center gap-6 flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 text-slate-500 min-w-max">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm">Lahore, Pakistan</span>
+                    </div>
+                    <div class="flex flex-1 items-center bg-slate-100 rounded-xl px-4 py-2">
+                        <input id="desktop-search" type="text" placeholder="Search for services (e.g. plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm">
+                        <button class="ml-2 bg-blue-600 p-1.5 rounded-lg text-white">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="categories.html" class="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                        Home
+                    </a>
+                    <div class="flex items-center gap-4 border-l pl-6">
+                        <button class="text-slate-500 relative">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full pr-4 border border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold leading-none">Usman Ali</span>
+                                <span class="text-[10px] text-slate-500">Customer</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="p-4 lg:p-8 space-y-12 flex-1">
+                <!-- Hero Section -->
+                <section class="hero-mesh rounded-[40px] p-8 lg:p-16 text-white relative overflow-hidden shadow-2xl">
+                    <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12">
+                        <div class="max-w-2xl text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-white/20">
+                                <i data-lucide="gem" class="w-4 h-4 text-blue-200"></i>
+                                <span class="text-blue-100 text-xs font-extrabold uppercase tracking-widest">Elite Membership</span>
+                            </div>
+                            <h1 class="text-4xl lg:text-6xl font-black mb-6 leading-tight">Elevate Your Home <br><span class="text-blue-200">Standard.</span></h1>
+                            <p class="text-blue-50 text-lg mb-8 leading-relaxed opacity-90">Unlock 30% instant savings, 24/7 VIP support, and priority booking on every home service imaginable.</p>
+                        </div>
+                        <div class="float-animation hidden lg:block">
+                            <img src="https://images.unsplash.com/photo-1589656966895-2f33e7653819?q=80&w=400&auto=format&fit=crop" alt="Premium Crown" class="w-80 h-64 object-cover rounded-3xl shadow-2xl border-2 border-white/30">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pricing Section -->
+                <section>
+                    <div class="text-center mb-12">
+                        <h2 class="text-4xl font-black text-slate-900 mb-4">Pricing Tailored for You</h2>
+                        <div class="flex items-center justify-center gap-4 mt-8">
+                            <span id="monthly-label" class="text-sm font-bold text-blue-600">Monthly</span>
+                            <button id="billing-toggle" onclick="toggleBilling()" class="w-16 h-8 bg-slate-200 rounded-full p-1 transition-all duration-300">
+                                <span id="toggle-knob" class="block w-6 h-6 bg-white rounded-full shadow-lg transform transition-transform duration-300"></span>
+                            </button>
+                            <span id="yearly-label" class="text-sm font-bold text-slate-400">Yearly</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        <!-- Plans -->
+                        <div id="basic-plan" class="plan-card bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm cursor-pointer" onclick="selectPlan('basic')">
+                            <h3 class="text-xl font-extrabold mb-8">Essential</h3>
+                            <p id="basic-price" class="text-5xl font-black mb-10">Rs. 999</p>
+                            <span id="basic-period" class="hidden">/mo</span>
+                            <button class="w-full py-4 rounded-2xl bg-slate-50 font-extrabold">Start Basic</button>
+                        </div>
+                        <div id="pro-plan" class="plan-card selected bg-white p-10 rounded-[40px] border border-slate-100 shadow-sm cursor-pointer" onclick="selectPlan('pro')">
+                            <h3 class="text-xl font-extrabold mb-8">Advanced</h3>
+                            <p id="pro-price" class="text-5xl font-black mb-10">Rs. 1,999</p>
+                            <span id="pro-period" class="hidden">/mo</span>
+                            <button class="w-full py-4 rounded-2xl bg-blue-600 text-white font-extrabold">Get Pro Access</button>
+                        </div>
+                        <div id="premium-plan" class="plan-card bg-slate-900 p-10 rounded-[40px] shadow-sm cursor-pointer text-white" onclick="selectPlan('premium')">
+                            <h3 class="text-xl font-extrabold mb-8">Elite</h3>
+                            <p id="premium-price" class="text-5xl font-black mb-10 text-white">Rs. 3,999</p>
+                            <span id="premium-period" class="hidden">/mo</span>
+                            <button class="w-full py-4 rounded-2xl bg-white/10 text-white font-extrabold">Go Elite</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Selected Plan Summary -->
+                <section id="plan-summary" class="bg-blue-600 p-8 rounded-[40px] text-white flex flex-col md:flex-row items-center justify-between gap-6">
+                    <div>
+                        <h3 class="font-black text-2xl mb-1">Selected: <span id="selected-plan-name" class="text-blue-100 italic">Advanced</span></h3>
+                        <p class="text-blue-100/80 font-bold">Total billing amount: <span id="selected-plan-price" class="text-white">Rs. 1,999</span> <span id="selected-plan-period" class="opacity-60">per month</span></p>
+                    </div>
+                    <button class="bg-white text-blue-600 px-12 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-blue-50 transition-all active:scale-95">Confirm & Upgrade</button>
+                </section>
+
+                <!-- Plan Comparison Section -->
+                <section id="comparison-section">
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center gap-2 bg-blue-100 px-4 py-2 rounded-full mb-4">
+                            <i data-lucide="bar-chart-3" class="w-4 h-4 text-blue-600"></i>
+                            <span class="text-blue-600 text-xs font-extrabold uppercase tracking-widest">Compare</span>
+                        </div>
+                        <h2 class="text-4xl font-black text-slate-900 mb-3">Plan Comparison</h2>
+                        <p class="text-slate-500 max-w-lg mx-auto">See what's included in each plan so you can choose the best fit for your home.</p>
+                    </div>
+                    <div class="overflow-x-auto rounded-[30px] border border-slate-200 shadow-sm bg-white">
+                        <table class="premium-table w-full text-left text-sm">
+                            <thead>
+                                <tr class="border-b border-slate-100">
+                                    <th class="p-5 text-slate-500 font-bold">Feature</th>
+                                    <th class="p-5 text-center font-extrabold text-slate-700">Essential</th>
+                                    <th class="p-5 text-center font-extrabold text-blue-600 bg-blue-50/50">Advanced</th>
+                                    <th class="p-5 text-center font-extrabold text-slate-700">Elite</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">Discount on Services</td>
+                                    <td class="p-5 text-center text-slate-500">10%</td>
+                                    <td class="p-5 text-center text-blue-600 font-bold bg-blue-50/30">20%</td>
+                                    <td class="p-5 text-center font-bold text-slate-800">30%</td>
+                                </tr>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">Priority Booking</td>
+                                    <td class="p-5 text-center text-slate-400"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center bg-blue-50/30"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                    <td class="p-5 text-center"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                </tr>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">24/7 VIP Support</td>
+                                    <td class="p-5 text-center text-slate-400"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center bg-blue-50/30"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                </tr>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">Free Inspections / Month</td>
+                                    <td class="p-5 text-center text-slate-500">0</td>
+                                    <td class="p-5 text-center text-blue-600 font-bold bg-blue-50/30">2</td>
+                                    <td class="p-5 text-center font-bold text-slate-800">Unlimited</td>
+                                </tr>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">Dedicated Account Manager</td>
+                                    <td class="p-5 text-center text-slate-400"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center bg-blue-50/30"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                </tr>
+                                <tr class="border-b border-slate-50">
+                                    <td class="p-5 font-semibold text-slate-700">Cancellation Fee Waiver</td>
+                                    <td class="p-5 text-center text-slate-400"><i data-lucide="x" class="w-5 h-5 mx-auto text-red-400"></i></td>
+                                    <td class="p-5 text-center bg-blue-50/30"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                    <td class="p-5 text-center"><i data-lucide="check" class="w-5 h-5 mx-auto text-green-500"></i></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-5 font-semibold text-slate-700">Service Warranty</td>
+                                    <td class="p-5 text-center text-slate-500">7 days</td>
+                                    <td class="p-5 text-center text-blue-600 font-bold bg-blue-50/30">30 days</td>
+                                    <td class="p-5 text-center font-bold text-slate-800">90 days</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Our Safety Section -->
+                <section id="safety-section">
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center gap-2 bg-emerald-100 px-4 py-2 rounded-full mb-4">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+                            <span class="text-emerald-600 text-xs font-extrabold uppercase tracking-widest">Your Trust Matters</span>
+                        </div>
+                        <h2 class="text-4xl font-black text-slate-900 mb-3">Our Safety Promise</h2>
+                        <p class="text-slate-500 max-w-lg mx-auto">Every service through HomeAssist is backed by layers of protection for your peace of mind.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-emerald-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="user-check" class="w-7 h-7 text-emerald-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Verified Professionals</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Every service provider goes through rigorous background checks, identity verification, and skill assessments before joining our platform.</p>
+                        </div>
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-blue-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="lock" class="w-7 h-7 text-blue-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Secure Payments</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">All transactions are encrypted with bank-level 256-bit SSL security. Your financial data is never stored on our servers.</p>
+                        </div>
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-amber-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="shield" class="w-7 h-7 text-amber-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Damage Protection</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Premium members are covered up to Rs. 500,000 against any accidental damage caused during a service visit to your property.</p>
+                        </div>
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-purple-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="headphones" class="w-7 h-7 text-purple-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">24/7 Dispute Resolution</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">If anything goes wrong, our dedicated support team is available around the clock to mediate and resolve your issue swiftly.</p>
+                        </div>
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-rose-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="badge-check" class="w-7 h-7 text-rose-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Quality Guarantee</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Not satisfied? We'll send another professional to redo the job free of charge — no questions asked, within warranty period.</p>
+                        </div>
+                        <div class="benefit-card bg-white border border-slate-100 rounded-[30px] p-8 text-center shadow-sm">
+                            <div class="w-16 h-16 rounded-2xl bg-cyan-50 flex items-center justify-center mx-auto mb-6">
+                                <i data-lucide="eye-off" class="w-7 h-7 text-cyan-600"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-slate-900 mb-3">Privacy First</h3>
+                            <p class="text-slate-500 text-sm leading-relaxed">Your personal information and home address are shared with service providers only at the time of appointment and never stored permanently.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ Section -->
+                <section id="faq-section">
+                    <div class="text-center mb-12">
+                        <div class="inline-flex items-center gap-2 bg-violet-100 px-4 py-2 rounded-full mb-4">
+                            <i data-lucide="help-circle" class="w-4 h-4 text-violet-600"></i>
+                            <span class="text-violet-600 text-xs font-extrabold uppercase tracking-widest">FAQ</span>
+                        </div>
+                        <h2 class="text-4xl font-black text-slate-900 mb-3">Frequently Asked Questions</h2>
+                        <p class="text-slate-500 max-w-lg mx-auto">Got questions? We've got answers. Here are the most common things people ask.</p>
+                    </div>
+                    <div class="max-w-3xl mx-auto space-y-4">
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">What happens when my premium plan expires?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">When your plan expires, you'll automatically revert to the free tier. All your bookings and history remain intact, but you'll lose access to discounts, priority booking, and other premium perks until you renew.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">Can I switch between plans mid-cycle?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">Yes! You can upgrade at any time and you'll only pay the prorated difference. Downgrades take effect at the start of the next billing cycle.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">Is there a refund policy?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">We offer a full refund within the first 7 days of any new subscription. After that, you can cancel anytime, but the remaining period will not be refunded.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">How does priority booking work?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">Premium members get placed at the front of the queue. When you book a service, our system gives your request top priority — meaning faster assignment and shorter wait times.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">Are the discounts applied automatically?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">Yes, absolutely! Once your premium plan is active, the discount is automatically applied at checkout for every service you book. No promo codes needed.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-sm">
+                            <button class="faq-toggle w-full flex items-center justify-between p-6 text-left" onclick="toggleFaq(this)">
+                                <span class="font-bold text-slate-800">Can I share my premium benefits with family members?</span>
+                                <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 faq-icon transition-transform duration-300"></i>
+                            </button>
+                            <div class="faq-answer px-6 pb-0 max-h-0 overflow-hidden transition-all duration-300">
+                                <p class="text-slate-500 text-sm leading-relaxed pb-6">Currently, premium benefits are tied to a single account. However, we're working on a Family Plan that will allow up to 4 members under one subscription — stay tuned!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="h-20 lg:hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Component -->
+    <footer class="bg-[#0a183d] text-gray-300 py-12 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Section: 4 Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏠</span>
+                        <h2 class="text-white text-xl font-bold">HomeAssist</h2>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Your trusted platform to find verified home service professionals anytime, anywhere.
+                    </p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Services -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Services</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Plumbing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrician</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cleaning</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AC Repair</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Contact -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Contact</h3>
+                    <div class="space-y-3 text-sm">
+                        <p><span class="text-gray-400">Email:</span> <a href="mailto:support@homeassist.com" class="hover:text-white">Home Assists@homeassist.com</a></p>
+                        <p><span class="text-gray-400">Phone:</span> <a href="tel:+923001234567" class="hover:text-white">+92 300 1234567</a></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Divider -->
+            <div class="border-t border-gray-700/50 pt-8">
+                <p class="text-center text-sm text-gray-400">
+                    &copy; 2026 HomeAssist | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex items-center justify-around py-3 px-2 z-50">
+        <a href="index.html" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Home</span>
+        </a>
+        <a href="categories.html" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Categories</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-blue-600">
+            <i data-lucide="gem" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Premium</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+</html>

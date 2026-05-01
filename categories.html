@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Assists - Categories</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="categories.css">
+</head>
+<body class="text-slate-800">
+
+    <!-- Mobile Top Header (only visible on mobile) -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button id="open-sidebar" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/mian logo.png" alt="Home Assists logo" class="site-logo-img">
+                </div>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-slate-500"></i>
+                </div>
+                <a href="notifications.html" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white font-bold">5</span>
+                </a>
+            </div>
+        </div>
+        <div class="px-4 pb-4">
+            <div class="flex items-center bg-slate-100/80 border border-slate-200 rounded-2xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:bg-white transition-all">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-3"></i>
+                <input id="mobile-search" type="text" placeholder="What service do you need today?" class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-slate-400">
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/mian logo.png" alt="Home Assists logo" class="sidebar-logo-img">
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+                <a href="index.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 sidebar-active font-medium">
+                    <i data-lucide="layers" class="w-5 h-5"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Bookings</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    <span>My Services</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>History</span>
+                </a>
+                <a href="notifications.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl relative">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span class="font-medium">Notifications</span>
+                    <span class="absolute right-3 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">5</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-4 rounded-2xl relative overflow-hidden">
+                <div class="absolute -top-4 -right-4 w-12 h-12 bg-blue-100 rounded-full opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mb-3 shadow-sm">
+                        <i data-lucide="gem" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Upgrade to Premium</h4>
+                    <p class="text-xs text-blue-700 mb-4 leading-relaxed">Get more benefits & save more!</p>
+                    <a href="premium.html" class="w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition-colors block text-center">Upgrade Now</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Desktop Header -->
+            <header class="hidden lg:flex items-center justify-between px-8 py-4 bg-white border-b sticky top-0 z-40">
+                <div class="flex items-center gap-6 flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 text-slate-500 min-w-max">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm">Lahore, Pakistan</span>
+                    </div>
+                    <div class="flex flex-1 items-center bg-slate-100 rounded-xl px-4 py-2">
+                        <input id="desktop-search" type="text" placeholder="Search for services (e.g. plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm">
+                        <button class="ml-2 bg-blue-600 p-1.5 rounded-lg text-white">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Become a Worker
+                    </a>
+                    <div class="flex items-center gap-4 border-l pl-6">
+                        <button class="text-slate-500 relative">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-slate-50 p-1.5 rounded-full pr-4 border border-slate-100 cursor-pointer hover:bg-slate-100 transition-colors">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-xs font-bold leading-none">Usman Ali</span>
+                                <span class="text-[10px] text-slate-500">Customer</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-3 h-3 text-slate-400"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content -->
+            <div class="p-4 lg:p-8 space-y-10 flex-1">
+
+                <!-- Mobile Premium Banner (visible only on small screens) -->
+                <div class="lg:hidden bg-gradient-to-r from-blue-600 to-blue-700 p-6 rounded-3xl text-white shadow-lg mb-6 relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full"></div>
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 mb-1">
+                                <i data-lucide="gem" class="w-5 h-5 text-blue-200"></i>
+                                <h4 class="font-bold text-lg">Upgrade to Premium</h4>
+                            </div>
+                            <p class="text-blue-100 text-sm mb-4">Get 20% off on all home services and priority booking!</p>
+                            <a href="premium.html" class="bg-white text-blue-600 px-6 py-2 rounded-xl font-bold text-sm shadow-md hover:bg-blue-50 transition-colors inline-block">Upgrade Now</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Categories Section -->
+                <section>
+                    <div class="mb-6">
+                        <h1 class="text-2xl font-bold text-slate-900">Categories</h1>
+                        <p class="text-slate-500 text-sm mt-1">Choose a category to find the best service professionals near you.</p>
+                    </div>
+
+                    <!-- Category Grid -->
+                    <div id="categories-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-6 transition-all duration-500">
+                        <!-- Plumbing -->
+                        <div class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://img.icons8.com/fluency/96/plumbing.png" alt="Plumbing" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Plumbing</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">125 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Electrical -->
+                        <div class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://img.icons8.com/fluency/96/electricity.png" alt="Electrical" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Electrical</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">98 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AC Repair -->
+                        <div class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://img.icons8.com/fluency/96/air-conditioner.png" alt="AC Repair" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">AC Repair</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">76 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cleaning -->
+                        <div class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" alt="Cleaning" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Cleaning</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">142 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Smart Home -->
+                        <div class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2942/2942140.png" alt="Smart Home" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Smart Home</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">32 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Categories Start -->
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://img.icons8.com/fluency/96/solar-panel.png" alt="Solar Panels" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Solar Panels</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">18 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://img.icons8.com/fluency/96/interior-design.png" alt="Interior Designesign" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Interior Design</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">42 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3659/3659898.png" alt="Photography" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Photography</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">56 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2536/2536896.png" alt="Security" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Security</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">24 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2693/2693643.png" alt="Moving & Packing" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Moving & Packing</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">38 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2922/2922503.png" alt="Laundry" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Laundry</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">82 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3359/3359788.png" alt="Car Wash" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Car Wash</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">45 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="Home Chef" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Home Chef</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">15 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2922/2922510.png" alt="Babysitting" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Babysitting</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">28 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="assets/interiror.jpg" alt="Elder Care" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Elder Care</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">12 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/3069/3069174.png" alt="Home Tutor" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Home Tutor</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">65 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/616/616408.png" alt="Pet Care" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Pet Care</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">34 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2312/2312766.png" alt="Furniture Assembly" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Furniture Assembly</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">22 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2103/2103387.png" alt="Pest Control" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">Pest Control</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">45 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="extra-category hidden category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <img src="https://cdn-icons-png.flaticon.com/512/2402/2402288.png" alt="Security" class="w-12 h-12 object-contain">
+                            </div>
+                            <h3 class="font-bold text-slate-800">CCTV / Security</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span class="text-xs text-slate-400">19 Services</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Toggle Button (More Services) -->
+                        <div id="toggle-categories" class="category-card bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex flex-col items-center text-center cursor-pointer">
+                            <div class="w-16 h-16 mb-4 flex items-center justify-center">
+                                <div id="toggle-dots" class="flex gap-1">
+                                    <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                                    <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                                    <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                                </div>
+                                <i id="toggle-icon" data-lucide="chevron-up" class="w-8 h-8 text-blue-600 hidden"></i>
+                            </div>
+                            <h3 id="toggle-text" class="font-bold text-slate-800">More Services</h3>
+                            <div class="flex items-center justify-between w-full mt-4">
+                                <span id="toggle-subtext" class="text-xs text-slate-400">View all</span>
+                                <div class="w-6 h-6 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
+                                    <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Popular Section -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-xl font-bold text-slate-900">Popular Right Now</h2>
+                    </div>
+
+                    <div class="flex gap-6 overflow-x-auto pb-4 hide-scrollbar">
+                        <!-- Popular Card 1 -->
+                        <div class="min-w-[280px] md:min-w-[320px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex-shrink-0">
+                            <div class="relative h-44 overflow-hidden">
+                                <img src="assets/security camera.jpg" alt="Smart Home" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 text-orange-400 fill-orange-400"></i>
+                                    <span class="text-xs font-bold">4.9</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800">Smart Camera Setup</h3>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">From Rs. 1,200</p>
+                                <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <i data-lucide="shield-check" class="w-3 h-3"></i>
+                                        <span>210+ Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Card 2 -->
+                        <div class="min-w-[280px] md:min-w-[320px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex-shrink-0">
+                            <div class="relative h-44 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?q=80&w=400&auto=format&fit=crop" alt="Solar" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 text-orange-400 fill-orange-400"></i>
+                                    <span class="text-xs font-bold">4.8</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800">Solar Panel Cleaning</h3>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">From Rs. 1,500</p>
+                                <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <i data-lucide="sun" class="w-3 h-3"></i>
+                                        <span>85+ Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Card 3 -->
+                        <div class="min-w-[280px] md:min-w-[320px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex-shrink-0">
+                            <div class="relative h-44 overflow-hidden">
+                                <img src="assets/interiror.jpg" alt="Interior" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 text-orange-400 fill-orange-400"></i>
+                                    <span class="text-xs font-bold">4.9</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800">Interior Consultation</h3>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">From Rs. 2,500</p>
+                                <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <i data-lucide="palette" class="w-3 h-3"></i>
+                                        <span>45+ Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Card 4 -->
+                        <div class="min-w-[280px] md:min-w-[320px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex-shrink-0">
+                            <div class="relative h-44 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?q=80&w=400&auto=format&fit=crop" alt="Photography" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 text-orange-400 fill-orange-400"></i>
+                                    <span class="text-xs font-bold">5.0</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800">Event Photography</h3>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">From Rs. 5,000</p>
+                                <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <i data-lucide="camera" class="w-3 h-3"></i>
+                                        <span>15+ Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Card 5 -->
+                        <div class="min-w-[280px] md:min-w-[320px] bg-white rounded-3xl border border-slate-100 shadow-sm overflow-hidden flex-shrink-0">
+                            <div class="relative h-44 overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=400&auto=format&fit=crop" alt="Pet Care" class="w-full h-full object-cover">
+                                <div class="absolute top-3 right-3 bg-white/90 backdrop-blur-sm px-2 py-1 rounded-lg flex items-center gap-1">
+                                    <i data-lucide="star" class="w-3 h-3 text-orange-400 fill-orange-400"></i>
+                                    <span class="text-xs font-bold">4.7</span>
+                                </div>
+                            </div>
+                            <div class="p-5">
+                                <h3 class="font-bold text-slate-800">Pet Care Services</h3>
+                                <p class="text-xs text-slate-500 mt-1 font-medium">From Rs. 900</p>
+                                <div class="flex items-center gap-4 mt-4 pt-4 border-t border-slate-50 text-[10px] text-slate-400">
+                                    <div class="flex items-center gap-1">
+                                        <i data-lucide="heart" class="w-3 h-3"></i>
+                                        <span>120+ Booked</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Footer / Benefits Section -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-10 border-t border-slate-200">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Verified Professionals</h4>
+                            <p class="text-[11px] text-slate-500">All workers are verified & background checked</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i data-lucide="credit-card" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Secure Payments</h4>
+                            <p class="text-[11px] text-slate-500">100% secure escrow payment system</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">24/7 Support</h4>
+                            <p class="text-[11px] text-slate-500">Round the clock customer support</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600">
+                            <i data-lucide="award" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm text-slate-800">Satisfaction Guarantee</h4>
+                            <p class="text-[11px] text-slate-500">If you're not satisfied, we'll make it right</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Bottom spacing for mobile nav -->
+                <div class="h-20 lg:hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Component -->
+    <footer class="bg-[#0a183d] text-gray-300 py-12 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Section: 4 Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏠</span>
+                        <h2 class="text-white text-xl font-bold">HomeAssist</h2>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Your trusted platform to find verified home service professionals anytime, anywhere.
+                    </p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Services -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Services</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Plumbing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrician</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cleaning</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AC Repair</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Contact -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Contact</h3>
+                    <div class="space-y-3 text-sm">
+                        <p><span class="text-gray-400">Email:</span> <a href="mailto:support@homeassist.com" class="hover:text-white">Home Assists@homeassist.com</a></p>
+                        <p><span class="text-gray-400">Phone:</span> <a href="tel:+923001234567" class="hover:text-white">+92 300 1234567</a></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Divider -->
+            <div class="border-t border-gray-700/50 pt-8">
+                <p class="text-center text-sm text-gray-400">
+                    &copy; 2026 HomeAssist | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex items-center justify-around py-3 px-2 z-50">
+        <a href="index.html" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="home" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Home</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-blue-600">
+            <i data-lucide="layers" class="w-5 h-5"></i>
+            <span class="text-[10px] font-bold">Categories</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="calendar" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Bookings</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="message-square" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Chat</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400">
+            <i data-lucide="user" class="w-5 h-5"></i>
+            <span class="text-[10px] font-medium">Profile</span>
+        </a>
+    </nav>
+
+    <script src="categories.js">
+        
+    </script>
+</body>
+</html>

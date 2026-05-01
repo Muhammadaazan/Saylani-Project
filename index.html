@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Assists - User Home</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-slate-800 bg-[#FAFBFF] font-['Plus_Jakarta_Sans']">
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden flex flex-col bg-white border-b sticky top-0 z-40 shadow-sm">
+        <div class="flex items-center justify-between p-4">
+            <button id="open-sidebar" class="flex items-center gap-3 active:scale-95 transition-transform">
+                <i data-lucide="menu" class="w-6 h-6 text-slate-600"></i>
+                <div class="site-logo-wrapper">
+                    <img src="assets/mian logo.png" alt="Home Assists logo" class="site-logo-img w-32 object-contain">
+                </div>
+            </button>
+            <div class="flex items-center gap-3">
+                <div class="relative cursor-pointer">
+                    <i data-lucide="shopping-cart" class="w-6 h-6 text-slate-500"></i>
+                </div>
+                <a href="notifications.html" class="relative cursor-pointer">
+                    <i data-lucide="bell" class="w-6 h-6 text-slate-500"></i>
+                    <span class="absolute -top-1 -right-1 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white font-bold">5</span>
+                </a>
+            </div>
+        </div>
+        <div class="px-4 pb-4">
+            <div class="flex items-center bg-slate-100/80 border border-slate-200 rounded-2xl px-4 py-3 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:bg-white transition-all">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 mr-3"></i>
+                <input id="mobile-search" type="text" placeholder="Search services (e.g., plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-slate-400">
+            </div>
+        </div>
+    </header>
+
+    <div class="flex min-h-screen">
+        <!-- Mobile Sidebar Overlay -->
+        <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-50 hidden lg:hidden"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside id="main-sidebar" class="fixed lg:sticky top-0 left-0 z-50 flex flex-col w-72 lg:w-64 bg-white border-r p-6 h-screen overflow-y-auto transition-transform duration-300 -translate-x-full lg:translate-x-0">
+            <div class="flex items-center justify-between mb-10">
+                <div class="flex items-center gap-2 font-bold text-blue-900">
+                    <div class="sidebar-logo-wrapper">
+                        <img src="assets/mian logo.png" alt="Home Assists logo" class="sidebar-logo-img">
+                    </div>
+                </div>
+                <button id="close-sidebar" class="lg:hidden text-slate-500">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1 flex-1">
+                <a href="index.html" class="flex items-center gap-3 p-3 text-blue-600 bg-blue-50/80 transition-colors rounded-xl font-bold">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                    <span>Home</span>
+                </a>
+                <a href="categories.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="layout-grid" class="w-5 h-5"></i>
+                    <span>Categories</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Bookings</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    <span>My Services</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="message-square" class="w-5 h-5"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="wallet" class="w-5 h-5"></i>
+                    <span>Wallet</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="star" class="w-5 h-5"></i>
+                    <span>Reviews</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="bookmark" class="w-5 h-5"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="history.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="history" class="w-5 h-5"></i>
+                    <span>History</span>
+                </a>
+                <a href="notifications.html" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl relative font-medium">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                    <span>Notifications</span>
+                    <span class="absolute right-3 bg-red-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold">5</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    <span>Help & Support</span>
+                </a>
+                <a href="#" class="flex items-center gap-3 p-3 text-slate-600 hover:text-blue-600 transition-colors rounded-xl font-medium">
+                    <i data-lucide="settings" class="w-5 h-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <!-- Upgrade Card -->
+            <div class="mt-8 bg-blue-50 p-4 rounded-2xl relative overflow-hidden border border-blue-100 shadow-sm">
+                <div class="absolute -top-4 -right-4 w-12 h-12 bg-blue-100 rounded-full opacity-50"></div>
+                <div class="relative z-10">
+                    <div class="w-8 h-8 bg-white rounded-lg flex items-center justify-center mb-3 shadow-sm border border-slate-100">
+                        <i data-lucide="gem" class="w-5 h-5 text-blue-600"></i>
+                    </div>
+                    <h4 class="font-bold text-blue-900 text-sm mb-1">Upgrade to Premium</h4>
+                    <p class="text-xs text-blue-700 mb-4 leading-relaxed">Get more benefits & save more!</p>
+                    <a href="premium.html" class="w-full bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl hover:bg-blue-700 transition-colors block text-center shadow-sm">Upgrade Now</a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col min-w-0 bg-[#FAFBFF]">
+            <!-- Desktop Header -->
+            <header class="hidden lg:flex items-center justify-between px-8 py-5 bg-white border-b sticky top-0 z-40">
+                <div class="flex items-center gap-6 flex-1 max-w-2xl">
+                    <div class="flex items-center gap-2 text-slate-500 min-w-max border border-slate-200 rounded-full px-4 py-2 hover:bg-slate-50 transition cursor-pointer">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i>
+                        <span class="text-sm font-medium text-slate-600">Lahore, Pakistan</span>
+                    </div>
+                    <div class="flex flex-1 items-center bg-slate-50 border border-slate-200 rounded-full px-4 py-2 focus-within:ring-2 focus-within:ring-blue-500/20 focus-within:bg-white transition-all">
+                        <input id="desktop-search" type="text" placeholder="Search services (e.g., plumber, electrician...)" class="bg-transparent border-none outline-none w-full text-sm font-medium placeholder:text-slate-400">
+                        <button class="ml-2 bg-blue-600 p-2 rounded-full text-white shadow-sm hover:bg-blue-700 transition-colors">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-sm font-bold text-slate-600 hover:text-blue-600 flex items-center gap-2">
+                        <i data-lucide="user" class="w-4 h-4"></i>
+                        Become a Worker
+                    </a>
+                    <div class="flex items-center gap-5 border-l pl-6 border-slate-200">
+                        <button class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                        </button>
+                        <a href="notifications.html" class="text-slate-500 relative hover:text-blue-600 transition-colors">
+                            <i data-lucide="bell" class="w-5 h-5"></i>
+                            <span class="absolute -top-1.5 -right-1.5 bg-red-500 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+                        </a>
+                        <div class="flex items-center gap-3 bg-white p-1.5 rounded-full pr-4 border border-slate-200 cursor-pointer hover:bg-slate-50 transition-colors shadow-sm">
+                            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=100&auto=format&fit=crop" alt="User" class="w-8 h-8 rounded-full object-cover">
+                            <div class="flex flex-col">
+                                <span class="text-[13px] font-bold leading-none text-slate-800">Usman Ali</span>
+                                <span class="text-[11px] text-slate-500 mt-0.5">Customer</span>
+                            </div>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 ml-1"></i>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="p-4 lg:p-8 flex-1 max-w-[1600px] mx-auto w-full">
+                
+                <div class="flex flex-col xl:flex-row gap-8">
+                    <!-- Left Main Column -->
+                    <div class="flex-1 space-y-8 min-w-0">
+                        
+                        <!-- Hero Banner -->
+                        <div class="bg-[#F4F7FE] rounded-[32px] p-8 lg:p-10 relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border border-blue-50">
+                            <div class="relative z-10 max-w-lg">
+                                <h4 class="text-blue-600 font-bold mb-3 flex items-center gap-2 text-[15px]">Welcome back, Usman! <span>👋</span></h4>
+                                <h1 class="text-3xl lg:text-[42px] font-black text-slate-900 leading-[1.1] mb-5 tracking-tight">Quality Home Services<br>Just a Click Away</h1>
+                                <p class="text-slate-500 font-medium mb-8 text-[15px] leading-relaxed max-w-sm">Book trusted professionals for all your home repair and maintenance needs.</p>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <button class="bg-blue-600 text-white px-8 py-3.5 rounded-xl font-bold shadow-md shadow-blue-600/20 hover:bg-blue-700 transition-colors text-[14px]">Book a Service</button>
+                                    <button class="bg-white text-blue-600 border border-blue-200 px-8 py-3.5 rounded-xl font-bold hover:bg-blue-50 transition-colors shadow-sm text-[14px]">View Bookings</button>
+                                </div>
+                            </div>
+                            <!-- Illustration -->
+                            <div class="relative z-10 w-full md:w-[350px] lg:w-[450px] flex-shrink-0 flex justify-center md:justify-end">
+                                <!-- Vector-like structure using simple elements -->
+                                <div class="relative w-full aspect-[4/3] max-w-[400px]">
+                                    <!-- A stylized house graphic built with CSS -->
+                                    <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=800&auto=format&fit=crop')] bg-cover bg-center rounded-[30px] shadow-lg"></div>
+                                    <div class="absolute inset-0 bg-blue-900/20 rounded-[30px]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Popular Services -->
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <h2 class="text-[20px] font-extrabold text-slate-900 tracking-tight">Popular Services</h2>
+                                <a href="categories.html" class="text-blue-600 font-bold text-[14px] hover:text-blue-700 transition-colors">View All</a>
+                            </div>
+                            
+                            <!-- Services Grid -->
+                            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                                
+                                <!-- Plumbing -->
+                                <div class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group">
+                                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="droplet" class="w-8 h-8 text-blue-500 fill-blue-500/20"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">Plumbing</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3 line-clamp-2">Expert plumbing services</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">120+ Pros</div>
+                                </div>
+
+                                <!-- Electrical -->
+                                <div class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group">
+                                    <div class="w-16 h-16 mx-auto bg-amber-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="zap" class="w-8 h-8 text-amber-500 fill-amber-500/20"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">Electrical</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3 line-clamp-2">Electrical installation & repair</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">95+ Pros</div>
+                                </div>
+
+                                <!-- Painting -->
+                                <div class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group">
+                                    <div class="w-16 h-16 mx-auto bg-emerald-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="paint-roller" class="w-8 h-8 text-emerald-500"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">Painting</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3 line-clamp-2">Professional painting services</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">80+ Pros</div>
+                                </div>
+
+                                <!-- AC Repair -->
+                                <div class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group">
+                                    <div class="w-16 h-16 mx-auto bg-purple-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="wind" class="w-8 h-8 text-purple-500"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">AC Repair</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3 line-clamp-2">AC installation & repair</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">70+ Pros</div>
+                                </div>
+
+                                <!-- Carpentry -->
+                                <div class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group">
+                                    <div class="w-16 h-16 mx-auto bg-orange-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="hammer" class="w-8 h-8 text-orange-500"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">Carpentry</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3 line-clamp-2">Custom carpentry work</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">60+ Pros</div>
+                                </div>
+
+                                <!-- View All -->
+                                <a href="categories.html" class="bg-white border border-slate-100 rounded-[24px] p-5 text-center shadow-sm hover:shadow-md hover:border-blue-100 transition-all cursor-pointer group flex flex-col items-center justify-center h-full">
+                                    <div class="w-16 h-16 mx-auto bg-blue-50 rounded-2xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                        <i data-lucide="layout-grid" class="w-8 h-8 text-blue-600"></i>
+                                    </div>
+                                    <h3 class="font-extrabold text-slate-900 text-[15px] mb-1">View All</h3>
+                                    <p class="text-[12px] text-slate-500 font-medium mb-3">Explore all services</p>
+                                    <div class="text-[11px] font-bold text-slate-400 bg-slate-50 py-1 px-3 rounded-full inline-block">200+ Pros</div>
+                                </a>
+
+                            </div>
+                        </div>
+
+                        <!-- Recent Bookings -->
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <h2 class="text-[20px] font-extrabold text-slate-900 tracking-tight">Recent Bookings</h2>
+                                <a href="#" class="text-blue-600 font-bold text-[14px] hover:text-blue-700 transition-colors">View All</a>
+                            </div>
+
+                            <div class="bg-white border border-slate-100 rounded-[24px] shadow-sm overflow-hidden">
+                                
+                                <!-- Booking Item 1 -->
+                                <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="droplet" class="w-6 h-6 text-blue-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-[15px]">Pipe Leakage Repair</h4>
+                                            <p class="text-[13px] text-slate-500 font-medium">Plumbing</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between md:w-[60%]">
+                                        <span class="text-[14px] text-slate-600 font-medium">Today, 2:00 PM</span>
+                                        <div class="flex items-center gap-4">
+                                            <span class="px-3 py-1 bg-emerald-50 text-emerald-600 text-[12px] font-bold rounded-full border border-emerald-100">Confirmed</span>
+                                            <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-lg text-[13px] font-bold hover:bg-blue-50 transition-colors">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Booking Item 2 -->
+                                <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="zap" class="w-6 h-6 text-amber-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-[15px]">Ceiling Fan Installation</h4>
+                                            <p class="text-[13px] text-slate-500 font-medium">Electrical</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between md:w-[60%]">
+                                        <span class="text-[14px] text-slate-600 font-medium">Tomorrow, 11:00 AM</span>
+                                        <div class="flex items-center gap-4">
+                                            <span class="px-3 py-1 bg-emerald-50 text-emerald-600 text-[12px] font-bold rounded-full border border-emerald-100">Confirmed</span>
+                                            <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-lg text-[13px] font-bold hover:bg-blue-50 transition-colors">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Booking Item 3 -->
+                                <div class="p-5 border-b border-slate-100 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-purple-50 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="wind" class="w-6 h-6 text-purple-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-[15px]">AC Maintenance</h4>
+                                            <p class="text-[13px] text-slate-500 font-medium">AC Repair</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between md:w-[60%]">
+                                        <span class="text-[14px] text-slate-600 font-medium">May 28, 10:00 AM</span>
+                                        <div class="flex items-center gap-4">
+                                            <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[12px] font-bold rounded-full border border-blue-100">Pending</span>
+                                            <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-lg text-[13px] font-bold hover:bg-blue-50 transition-colors">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Booking Item 4 -->
+                                <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 hover:bg-slate-50 transition-colors">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <i data-lucide="paint-roller" class="w-6 h-6 text-emerald-500"></i>
+                                        </div>
+                                        <div>
+                                            <h4 class="font-bold text-slate-900 text-[15px]">Wall Painting</h4>
+                                            <p class="text-[13px] text-slate-500 font-medium">Painting</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between md:w-[60%]">
+                                        <span class="text-[14px] text-slate-600 font-medium">May 30, 9:00 AM</span>
+                                        <div class="flex items-center gap-4">
+                                            <span class="px-3 py-1 bg-blue-50 text-blue-600 text-[12px] font-bold rounded-full border border-blue-100">Pending</span>
+                                            <button class="px-4 py-2 bg-white border border-blue-200 text-blue-600 rounded-lg text-[13px] font-bold hover:bg-blue-50 transition-colors">View Details</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Sidebar -->
+                    <div class="w-full xl:w-[380px] space-y-6 flex-shrink-0">
+                        
+                        <!-- Wallet Balance -->
+                        <div class="bg-white border border-slate-100 rounded-[28px] p-6 shadow-sm">
+                            <div class="flex items-center justify-between mb-5">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-orange-50 rounded-xl flex items-center justify-center">
+                                        <i data-lucide="wallet" class="w-5 h-5 text-orange-500"></i>
+                                    </div>
+                                    <h3 class="font-bold text-slate-900 text-[16px]">Wallet Balance</h3>
+                                </div>
+                                <i data-lucide="chevron-right" class="w-5 h-5 text-slate-400 cursor-pointer"></i>
+                            </div>
+                            <div class="mb-5">
+                                <h2 class="text-[32px] font-black text-slate-900 leading-none mb-1">Rs. 2,450</h2>
+                                <p class="text-slate-500 text-[13px] font-medium">Available Balance</p>
+                            </div>
+                            <button class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 transition-colors shadow-md shadow-blue-600/20 text-[15px]">Add Money</button>
+                        </div>
+
+                        <!-- Upcoming Booking -->
+                        <div class="bg-white border border-slate-100 rounded-[28px] p-6 shadow-sm">
+                            <div class="flex items-center gap-3 mb-5">
+                                <i data-lucide="calendar" class="w-5 h-5 text-blue-600"></i>
+                                <h3 class="font-bold text-slate-900 text-[16px]">Upcoming Booking</h3>
+                            </div>
+                            
+                            <div class="bg-slate-50 border border-slate-100 rounded-[20px] p-5">
+                                <div class="flex items-start gap-4 mb-5">
+                                    <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-sm border border-slate-100 flex-shrink-0">
+                                        <i data-lucide="droplet" class="w-6 h-6 text-blue-500"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-900 text-[15px] mb-0.5">Pipe Leakage Repair</h4>
+                                        <p class="text-[13px] text-slate-500 font-medium mb-1.5">Plumbing</p>
+                                        <p class="text-[12px] text-slate-600 font-medium flex items-center gap-1.5 mb-2">
+                                            <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i> Today, 2:00 PM
+                                        </p>
+                                        <span class="px-2.5 py-0.5 bg-emerald-50 text-emerald-600 text-[11px] font-bold rounded-full border border-emerald-100 inline-block">Confirmed</span>
+                                    </div>
+                                </div>
+                                <button class="w-full bg-white border border-blue-200 text-blue-600 font-bold py-3 rounded-xl hover:bg-blue-50 transition-colors shadow-sm text-[14px]">View Details</button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="bg-white border border-slate-100 rounded-[28px] p-6 shadow-sm">
+                            <h3 class="font-bold text-slate-900 text-[16px] mb-5">Quick Actions</h3>
+                            <div class="grid grid-cols-3 gap-3">
+                                
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="calendar-plus" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">Book a<br>Service</span>
+                                </div>
+                                
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="clipboard-list" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">My<br>Bookings</span>
+                                </div>
+
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="briefcase" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">My<br>Services</span>
+                                </div>
+
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="message-square" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">Chat</span>
+                                </div>
+
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="star" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">Reviews</span>
+                                </div>
+
+                                <div class="border border-slate-100 rounded-[18px] p-4 flex flex-col items-center justify-center text-center cursor-pointer hover:border-blue-200 hover:bg-slate-50 transition-all group h-[100px]">
+                                    <i data-lucide="help-circle" class="w-6 h-6 text-slate-500 mb-2 group-hover:text-blue-600 transition-colors"></i>
+                                    <span class="text-[11px] font-bold text-slate-600 leading-tight group-hover:text-blue-600">Help &<br>Support</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Go Premium -->
+                        <div class="bg-white border border-slate-100 rounded-[28px] p-6 shadow-sm flex flex-col items-center text-center">
+                            <div class="w-14 h-14 bg-blue-50 rounded-full flex items-center justify-center mb-4">
+                                <i data-lucide="gem" class="w-7 h-7 text-blue-600"></i>
+                            </div>
+                            <h3 class="font-extrabold text-slate-900 text-[18px] mb-2">Go Premium</h3>
+                            <p class="text-[13px] text-slate-500 font-medium mb-5 px-4 leading-relaxed">Unlock exclusive benefits & save more on every booking.</p>
+                            <a href="premium.html" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-blue-700 transition-colors shadow-md shadow-blue-600/20 text-[15px] block">Upgrade Now</a>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="mt-12 mb-6 flex flex-wrap items-center justify-center gap-6 text-[13px] font-bold text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>100% Secure Payments</span>
+                    </div>
+                    <div class="w-1 h-1 bg-slate-300 rounded-full hidden sm:block"></div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="x-circle" class="w-4 h-4"></i>
+                        <span>Cancel Anytime</span>
+                    </div>
+                    <div class="w-1 h-1 bg-slate-300 rounded-full hidden sm:block"></div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="users" class="w-4 h-4"></i>
+                        <span>Trusted by 50,000+ Customers</span>
+                    </div>
+                </div>
+                
+                <!-- Bottom spacing for mobile nav -->
+                <div class="h-24 lg:hidden"></div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer Component -->
+    <footer class="bg-[#0a183d] text-gray-300 py-12 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Section: 4 Columns -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Column 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2">
+                        <span class="text-2xl">🏠</span>
+                        <h2 class="text-white text-xl font-bold">HomeAssist</h2>
+                    </div>
+                    <p class="text-sm leading-relaxed max-w-xs">
+                        Your trusted platform to find verified home service professionals anytime, anywhere.
+                    </p>
+                </div>
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Quick Links</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Services</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                <!-- Column 3: Services -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Services</h3>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#" class="hover:text-white transition-colors">Plumbing</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Electrician</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Cleaning</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">AC Repair</a></li>
+                    </ul>
+                </div>
+                <!-- Column 4: Contact -->
+                <div>
+                    <h3 class="text-white font-bold mb-6 text-lg">Contact</h3>
+                    <div class="space-y-3 text-sm">
+                        <p><span class="text-gray-400">Email:</span> <a href="mailto:support@homeassist.com" class="hover:text-white">Home Assists@homeassist.com</a></p>
+                        <p><span class="text-gray-400">Phone:</span> <a href="tel:+923001234567" class="hover:text-white">+92 300 1234567</a></p>
+                    </div>
+                </div>
+            </div>
+            <!-- Divider -->
+            <div class="border-t border-gray-700/50 pt-8">
+                <p class="text-center text-sm text-gray-400">
+                    &copy; 2026 HomeAssist | All Rights Reserved
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-white border-t flex items-center justify-around py-3 px-2 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <a href="index.html" class="flex flex-col items-center gap-1 text-blue-600 transition-colors">
+            <i data-lucide="home" class="w-6 h-6"></i>
+            <span class="text-[10px] font-extrabold">Home</span>
+        </a>
+        <a href="categories.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 transition-colors">
+            <i data-lucide="layout-grid" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Categories</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 transition-colors">
+            <i data-lucide="calendar" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Bookings</span>
+        </a>
+        <a href="notifications.html" class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 relative transition-colors">
+            <div class="relative">
+                <i data-lucide="bell" class="w-6 h-6"></i>
+                <span class="absolute -top-1.5 -right-1.5 w-4 h-4 bg-red-500 text-white text-[9px] rounded-full flex items-center justify-center font-bold ring-2 ring-white">5</span>
+            </div>
+            <span class="text-[10px] font-bold">Notifications</span>
+        </a>
+        <a href="#" class="flex flex-col items-center gap-1 text-slate-400 hover:text-blue-600 transition-colors">
+            <i data-lucide="user" class="w-6 h-6"></i>
+            <span class="text-[10px] font-bold">Profile</span>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
